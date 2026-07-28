@@ -69,7 +69,7 @@ const eventGroups = [
       { name: "Sangeeth & Cocktail", icon: FaSmileWink, color: "text-yellow-300" },
       { name: "Dress Code: Dance Friendly", icon: FaHeart, color: "text-pink-300" },
       { name: "Arrive by 6:00 PM", icon: FaClock, color: "text-amber-200" },
-      { name: "Music: Live Performance", icon: FaMusic, color: "text-emerald-300" },
+      { name: "Live Performance", icon: FaMusic, color: "text-emerald-300" },
 
       { name: "Haldi and Mehendi", icon: FaSmileBeam, color: "text-yellow-300" },
       { name: "Dress Code: colorful", icon: FaHeart, color: "text-pink-300" },

@@ -6,7 +6,6 @@ const highlights = [
     metric: "9:00 AM",
     text: "Ceremony begins with our cherished traditions, soft smiles, and hearts full of joy.",
   },
-  
   {
     metric: "Dress Code",
     text: "Embrace traditions with vibrant, colorful palettes that capture the spirit of celebration.",
@@ -14,6 +13,12 @@ const highlights = [
   {
     metric: "Venue",
     text: "SVS Balaji Temple, Aroura",
+    location: "https://www.google.com/maps/search/?api=1&query=SVS+Balaji+Temple",
+  },
+  {
+    metric: "Capture Your Moments",
+    text: "Preserve the memories of our special day with our photo album.",
+    shareLink: "https://photos.app.goo.gl/DrsSS1D4rPaJD6UJ8",
   },
 ];
 
@@ -45,29 +50,56 @@ export default function About() {
             Your presence will make our wedding day even more beautiful.
           </p>
 
-          
-
           <div className="mt-10">
             <p className="text-rose-50 text-xl md:text-2xl font-semibold mb-4 text-center">
               Wedding details
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {highlights.map((h, idx) => (
-                <motion.div
-                  key={idx}
-                  className="rounded-xl border border-rose-200/20 bg-white/5 p-5 backdrop-blur-sm"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + idx * 0.08 }}
-                >
+              {highlights.map((h, idx) => {
+                const isLocation = Boolean(h.location);
+                const isLink = Boolean(h.shareLink);
+
+                const cardContent = (
                   <div className="flex items-baseline gap-3">
                     <span className="text-3xl font-bold text-amber-200">{h.metric}</span>
                     <span className="text-rose-50 text-sm md:text-base leading-relaxed">{h.text}</span>
                   </div>
-                </motion.div>
-              ))}
+                );
+
+                return (
+                  <motion.div
+                    key={idx}
+                    className="rounded-xl border border-rose-200/20 bg-white/5 p-5 backdrop-blur-sm"
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 + idx * 0.08 }}
+                  >
+                    {isLocation ? (
+                      <a
+                        href={h.location}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open location for ${h.metric}`}
+                      >
+                        {cardContent}
+                      </a>
+                    ) : isLink ? (
+                      <a
+                        href={h.shareLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open link for ${h.metric}`}
+                      >
+                        {cardContent}
+                      </a>
+                    ) : (
+                      cardContent
+                    )}
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </motion.div>
