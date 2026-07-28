@@ -7,7 +7,8 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "",
+    attendance: "",
+    guest_count: "",
     message: "",
   });
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -35,9 +36,9 @@ export default function Contact() {
         templateID === "YOUR_TEMPLATE_ID" ||
         publicKey === "YOUR_PUBLIC_KEY"
       ) {
-        const subject = encodeURIComponent(formData.subject || "Wedding RSVP");
+        const subject = encodeURIComponent("Wedding RSVP");
         const body = encodeURIComponent(
-          `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+          `Name: ${formData.name}\nEmail: ${formData.email}\nAttending: ${formData.attendance}\nGuest Count: ${formData.guest_count}\n\nMessage:\n${formData.message}`
         );
         const contactEmail = process.env.REACT_APP_CONTACT_EMAIL || "mithila12320@gmail.com";
         window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
@@ -46,14 +47,20 @@ export default function Contact() {
           message: "Opening your email client so you can send your RSVP.",
         });
       } else {
+        // Keys here must match the {{ }} variables in the EmailJS template
         await emailjs.send(
           serviceID,
           templateID,
           {
-            from_name: formData.name,
-            from_email: formData.email,
-            subject: formData.subject,
+            name: formData.name,
+            email: formData.email,
+            attendance: formData.attendance,
+            guest_count: formData.guest_count,
             message: formData.message,
+            time: new Date().toLocaleString("en-US", {
+              dateStyle: "medium",
+              timeStyle: "short",
+            }),
           },
           publicKey
         );
@@ -62,7 +69,7 @@ export default function Contact() {
           type: "success",
           message: "Thank you! Your RSVP has been sent successfully.",
         });
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", attendance: "", guest_count: "", message: "" });
       }
     } catch (error) {
       console.error("EmailJS error:", error);
@@ -111,20 +118,20 @@ export default function Contact() {
 
             <div className="space-y-4">
               <a
-                href="tel:+1234567890"
+                href="tel:+15714748371"
                 className="flex items-center gap-4 text-rose-50 hover:text-amber-200 transition-colors group"
               >
                 <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-rose-400/20 transition-colors">
                   <FaPhone className="text-rose-300" />
                 </div>
                 <div>
-                  <p className="text-sm text-rose-100"> Groom Phone</p>
+                  <p className="text-sm text-rose-100">Groom Phone</p>
                   <p className="font-medium">+1 (571) 474-8371</p>
                 </div>
               </a>
 
               <a
-                href="tel:+1234567890"
+                href="tel:+16306972580"
                 className="flex items-center gap-4 text-rose-50 hover:text-amber-200 transition-colors group"
               >
                 <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-rose-400/20 transition-colors">
@@ -207,14 +214,15 @@ export default function Contact() {
                 <option value="No">No</option>
               </select>
             </div>
+
             <div>
-              <label htmlFor="subject" className="block text-sm font-medium text-rose-100 mb-2">
+              <label htmlFor="guest_count" className="block text-sm font-medium text-rose-100 mb-2">
                 Guest Count
               </label>
               <input
                 type="text"
-                id="subject"
-                name="subject"
+                id="guest_count"
+                name="guest_count"
                 value={formData.guest_count}
                 onChange={handleChange}
                 required
@@ -270,4 +278,3 @@ export default function Contact() {
     </section>
   );
 }
-  

@@ -28,23 +28,26 @@ This guide will walk you through setting up EmailJS to receive emails directly i
 2. Click **"Create New Template"**
 3. Configure your template:
 
-   **Template Name:** Portfolio Contact Form
+   **Template Name:** wedding RSVP
    
-   **Subject:** `New Contact from Portfolio: {{subject}}`
+   **Subject:** `New Contact from Wedding RSVP: {{subject}}`
    
    **Content:**
    ```
-   You have received a new message from your portfolio contact form.
+   You have received a new message from your Wedding contact form.
    
    From: {{from_name}}
    Email: {{from_email}}
    Subject: {{subject}}
+   attandance: {{attandance}}
+   gues_count: {{guest_count}}
+
    
    Message:
    {{message}}
    
    ---
-   This email was sent from your portfolio website.
+   This email was sent from your wedding website.
    ```
 
 4. Click **"Save"**
