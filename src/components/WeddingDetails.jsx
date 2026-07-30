@@ -13,7 +13,7 @@ const highlights = [
   {
     metric: "Venue",
     text: "SVS Balaji Temple, Aroura",
-    location: "https://www.google.com/maps/search/?api=1&query=SVS+Balaji+Temple",
+    location: "https://www.google.com/maps/dir//Sri+Venkateswara+Swami+(Balaji)+Temple,+1145+Sullivan+Rd,+Aurora,+IL+60506/@42.2392662,-87.9737892,22356m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x880ee4e172aa6eb5:0x15dde6976f80ea28!2m2!1d-88.3465183!2d41.7916467?entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     metric: "Capture Your Moments",

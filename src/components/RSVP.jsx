@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+import { FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+
+const links = [
+  {
+    text: "Venue",
+    location:
+      "https://www.google.com/maps/dir//Sri+Venkateswara+Swami+(Balaji)+Temple,+1145+Sullivan+Rd,+Aurora,+IL+60506/@42.2392662,-87.9737892,22356m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x880ee4e172aa6eb5:0x15dde6976f80ea28!2m2!1d-88.3465183!2d41.7916467?entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D",
+  },
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -97,7 +105,8 @@ export default function Contact() {
           </h2>
           <div className="h-1 w-20 mx-auto mb-6 bg-rose-400"></div>
           <p className="text-rose-100 text-lg max-w-3xl mx-auto leading-relaxed">
-            Please let us know if you&apos;ll be joining us for our wedding celebration. We would be honored to share this day with you.
+            Please let us know if you&apos;ll be joining us for our wedding celebration. We would be honored to
+            share this day with you.
           </p>
         </motion.div>
 
@@ -112,7 +121,8 @@ export default function Contact() {
             <div>
               <h3 className="text-2xl font-bold mb-6 text-white">Your Invitation</h3>
               <p className="text-rose-50 mb-8 leading-relaxed">
-                Join us for an evening of love, laughter, and celebration. We would love to have you there as we begin this new chapter together.
+                Join us for an evening of love, laughter, and celebration. We would love to have you there as we
+                begin this new chapter together.
               </p>
             </div>
 
@@ -143,15 +153,21 @@ export default function Contact() {
                 </div>
               </a>
 
-              <div className="flex items-center gap-4 text-rose-50">
-                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center">
+              <a
+                href={links[0].location}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open location for ${links[0].text}`}
+                className="flex items-center gap-4 text-rose-50 hover:text-amber-200 transition-colors group"
+              >
+                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-rose-400/20 transition-colors">
                   <FaMapMarkerAlt className="text-rose-300" />
                 </div>
                 <div>
                   <p className="text-sm text-rose-100">Venue</p>
                   <p className="font-medium">SVS Balaji temple, Aurora</p>
                 </div>
-              </div>
+              </a>
             </div>
           </motion.div>
 
