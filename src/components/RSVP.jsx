@@ -2,6 +2,9 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+import { useMemo } from "react";
+import "./RSVP.css";
+
 
 const links = [
   {
@@ -12,6 +15,17 @@ const links = [
 ];
 
 export default function Contact() {
+
+    const snowflakes = useMemo(
+    () =>
+      Array.from({ length: 35 }).map((_, i) => ({
+        left: (i * 17) % 100,
+        delay: (i * 0.35) % 8,
+        duration: 8 + ((i * 2) % 8),
+        size: 3 + (i % 5),
+      })),
+    []
+  );
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -48,12 +62,7 @@ export default function Contact() {
         const body = encodeURIComponent(
           `Name: ${formData.name}\nEmail: ${formData.email}\nAttending: ${formData.attendance}\nGuest Count: ${formData.guest_count}\n\nMessage:\n${formData.message}`
         );
-        const contactEmail = process.env.REACT_APP_CONTACT_EMAIL || "mithilakapardi@gmail.com";
-        window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-        setStatus({
-          type: "info",
-          message: "Opening your email client so you can send your RSVP.",
-        });
+        
       } else {
         // Keys here must match the {{ }} variables in the EmailJS template
         await emailjs.send(
@@ -91,7 +100,25 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 px-6 md:px-12 lg:px-20 relative bg-gray-900/30">
+    <section id="contact" className="py-20 md:py-32 px-6 md:px-12 lg:px-20 relative overflow-hidden bg-gray-950/40">
+      <div className="wer-winter-bg" aria-hidden="true" />
+      {/* Snow */}
+      <div className="snow-container" aria-hidden="true">
+        {snowflakes.map((snow, i) => (
+          <span
+            key={i}
+            className="snowflake"
+            style={{
+              left: `${snow.left}%`,
+              animationDelay: `${snow.delay}s`,
+              animationDuration: `${snow.duration}s`,
+              fontSize: `${snow.size * 5}px`,
+            }}
+          >
+            ❄
+          </span>
+        ))}
+      </div>
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

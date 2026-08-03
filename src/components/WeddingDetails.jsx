@@ -1,5 +1,7 @@
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { FaHeart } from "react-icons/fa";
+import "./WeddingDetails.css";
 
 const highlights = [
   {
@@ -12,8 +14,9 @@ const highlights = [
   },
   {
     metric: "Venue",
-    text: "SVS Balaji Temple, Aroura",
-    location: "https://www.google.com/maps/dir//Sri+Venkateswara+Swami+(Balaji)+Temple,+1145+Sullivan+Rd,+Aurora,+IL+60506/@42.2392662,-87.9737892,22356m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x880ee4e172aa6eb5:0x15dde6976f80ea28!2m2!1d-88.3465183!2d41.7916467?entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D",
+    text: "SVS Balaji Temple, Aurora",
+    location:
+      "https://www.google.com/maps/dir//Sri+Venkateswara+Swami+(Balaji)+Temple,+1145+Sullivan+Rd,+Aurora,+IL+60506/@42.2392662,-87.9737892,22356m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x880ee4e172aa6eb5:0x15dde6976f80ea28!2m2!1d-88.3465183!2d41.7916467?entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D",
   },
   {
     metric: "Capture Your Moments",
@@ -23,8 +26,42 @@ const highlights = [
 ];
 
 export default function About() {
+  // Hooks must be inside the component
+    const snowflakes = useMemo(
+    () =>
+      Array.from({ length: 35 }).map((_, i) => ({
+        left: (i * 17) % 100,
+        delay: (i * 0.35) % 8,
+        duration: 8 + ((i * 2) % 8),
+        size: 3 + (i % 5),
+      })),
+    []
+  );
+
   return (
-    <section id="about" className="py-20 md:py-32 px-6 md:px-12 lg:px-20 relative">
+    <section
+      id="about"
+      className="py-20 md:py-32 px-6 md:px-12 lg:px-20 relative overflow-hidden"
+    >
+      <div className="wer-winter-bg" aria-hidden="true" />
+      {/* Snow */}
+      <div className="snow-container" aria-hidden="true">
+        {snowflakes.map((snow, i) => (
+          <span
+            key={i}
+            className="snowflake"
+            style={{
+              left: `${snow.left}%`,
+              animationDelay: `${snow.delay}s`,
+              animationDuration: `${snow.duration}s`,
+              fontSize: `${snow.size * 5}px`,
+            }}
+          >
+            ❄
+          </span>
+        ))}
+      </div>
+
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -33,8 +70,11 @@ export default function About() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center">
-            <span className="text-white">Come join the beginning of our story</span>
+            <span className="text-white">
+              With the blessing of our families
+            </span>
           </h2>
+
           <div className="h-1 w-20 mb-12 mx-auto bg-rose-400 rounded-full" />
         </motion.div>
 
@@ -52,18 +92,19 @@ export default function About() {
 
           <div className="mt-10">
             <p className="text-rose-50 text-xl md:text-2xl font-semibold mb-4 text-center">
-              Wedding details
+              Wedding Details
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {highlights.map((h, idx) => {
-                const isLocation = Boolean(h.location);
-                const isLink = Boolean(h.shareLink);
-
                 const cardContent = (
                   <div className="flex items-baseline gap-3">
-                    <span className="text-3xl font-bold text-amber-200">{h.metric}</span>
-                    <span className="text-rose-50 text-sm md:text-base leading-relaxed">{h.text}</span>
+                    <span className="text-3xl font-bold text-amber-200">
+                      {h.metric}
+                    </span>
+                    <span className="text-rose-50 text-sm md:text-base leading-relaxed">
+                      {h.text}
+                    </span>
                   </div>
                 );
 
@@ -76,7 +117,7 @@ export default function About() {
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 + idx * 0.08 }}
                   >
-                    {isLocation ? (
+                    {h.location ? (
                       <a
                         href={h.location}
                         target="_blank"
@@ -85,12 +126,12 @@ export default function About() {
                       >
                         {cardContent}
                       </a>
-                    ) : isLink ? (
+                    ) : h.shareLink ? (
                       <a
                         href={h.shareLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Open link for ${h.metric}`}
+                        aria-label={`Open album for ${h.metric}`}
                       >
                         {cardContent}
                       </a>
@@ -117,7 +158,8 @@ export default function About() {
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
-            <FaHeart /> RSVP with Love
+            <FaHeart />
+            RSVP with Love
           </motion.a>
         </motion.div>
       </div>
