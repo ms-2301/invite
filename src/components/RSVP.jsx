@@ -127,7 +127,7 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center">
+          <h2 className="wedding-font text-4xl md:text-5xl font-bold mb-4 text-center">
             <span className="text-white">RSVP</span>
           </h2>
           <div className="h-1 w-20 mx-auto mb-6 bg-rose-400"></div>

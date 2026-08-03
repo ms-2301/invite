@@ -69,7 +69,7 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center">
+          <h2 className="text-rose-50 text-4xl md:text-5xl font-bold mb-4 text-center ">
             <span className="text-white">
               With the blessing of our families
             </span>
@@ -91,7 +91,7 @@ export default function About() {
           </p>
 
           <div className="mt-10">
-            <p className="text-rose-50 text-xl md:text-2xl font-semibold mb-4 text-center">
+            <p className="wedding-font text-rose-50 text-xl md:text-2xl font-medium mb-4 text-center">
               Wedding Details
             </p>
 
@@ -152,15 +152,7 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ delay: 0.6 }}
         >
-          <motion.a
-            href="#contact"
-            className="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white px-8 py-3 rounded-lg font-medium transition-all shadow-lg shadow-rose-500/40 hover:shadow-xl"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <FaHeart />
-            RSVP with Love
-          </motion.a>
+         
         </motion.div>
       </div>
     </section>

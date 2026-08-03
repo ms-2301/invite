@@ -1,3 +1,17 @@
+.alex-brush {
+ font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+}
+.ganpati {
+  
+  top: 40px;
+  z-index: 2;
+}
+
+.ganpati img {
+  width: 180px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
 /* ===========================
    Snow
 =========================== */

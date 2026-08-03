@@ -17,7 +17,7 @@ export default function App() {
       {!invitationOpen && <PebbleGate onUnlock={() => setInvitationOpen(true)} />}
       {invitationOpen && (
         <>
-          <Navbar />
+          
           <Hero />
           <Projects />
           <Contact />
