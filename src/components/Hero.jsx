@@ -53,42 +53,54 @@ export default function Hero() {
 
 
       <motion.div
-        className="relative z-10 max-w-4xl"
+        className="relative z-10  max-w-4xl"
         initial={{ y: 20 }}
-        animate={{ y: 0 }}
+        animate={{ y: 40 }}
         transition={{ duration: 1.0 }}
       >
 
-       
+       <motion.p
+          className="alex-brush text-2xl md:text-3xl font-medium mb-2 text-rose-50"
+        >
+           "From a summer love story 9 years ago to forever this winter!"
+        </motion.p>
+        <motion.p
+          className="alex-brush text-2xl md:text-3xl font-medium mb-6 text-rose-50"
+        >
+          please join us in celebrating our wedding
+        </motion.p>
 
         <motion.p
           className="text-rose-200 text-lg md:text-xl mb-4 font-medium"
         >
-          You are invited to celebrate
+          
         </motion.p>
 
 
         <motion.h1
-          className="alex-brush text-5xl md:text-7xl font-semi-bold mb-6 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
+          className="alex-brush text-5xl md:text-7xl font-semi-bold mb-2 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
         >
-          Mithila Sudheera Singireddy
+          Mithila 
         </motion.h1>
+        <motion.p className="text-xs md:text-sm font-small tracking-widest text-amber-500 mb-6 uppercase">
+          D/O SRI RAMA SUBBA REDDY SINGIREDDY & SMT KIRANMAI BETHI
+        </motion.p>
+
         <motion.h1
-          className="alex-brush text-3xl md:text-7xl font-bold mb-6 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
+          className="alex-brush text-3xl md:text-7xl font-bold mb-4 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
         >
           &
         </motion.h1>
         <motion.h1
-          className="alex-brush text-5xl md:text-7xl font-semi-bold mb-6 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
+          className="alex-brush text-5xl md:text-7xl font-semi-bold mb-2 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
         >
-          Kapardi Roopireddy
+          Kapardi 
         </motion.h1>
+        <motion.p className="text-xs md:text-sm font-small tracking-widest text-amber-500 mb-8 uppercase">
+          S/O SRI VENKATA JAGADEESHWARA REDDY & SMT SUDHA
+        </motion.p>
 
-         <motion.h2
-          className="text-xl md:text-3xl font-medium mb-6 text-rose-50"
-        >
-          "From a summer love story 9 years ago to forever this winter"
-        </motion.h2>
+         
 
        
           
