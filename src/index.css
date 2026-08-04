@@ -10,7 +10,9 @@ body {
   scroll-behavior: smooth;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: 'Playfair Display', 'Inter', serif;
 }
 
@@ -33,4 +35,3 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-rose-500;
 }
-
