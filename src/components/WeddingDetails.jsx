@@ -5,7 +5,7 @@ import "./WeddingDetails.css";
 
 const highlights = [
   {
-    metric: "9:00 AM",
+    metric: "26/Nov/26 9:00 AM",
     text: "Ceremony begins with our cherished traditions, soft smiles, and hearts full of joy.",
   },
   {

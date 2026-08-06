@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+import { FaPhone, FaMapMarkerAlt, FaCalendarAlt } from "react-icons/fa";
 import { useMemo } from "react";
 import "./RSVP.css";
 
@@ -163,12 +163,20 @@ export default function Contact() {
                 className="flex items-center gap-4 text-rose-50 hover:text-amber-200 transition-colors group"
               >
                 <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-rose-400/20 transition-colors">
+                  <FaCalendarAlt className="text-rose-300" />
+                </div>
+                <div>
+                  <p className="text-sm text-rose-100">Date</p>
+                  <p className="font-medium">26th November 2023</p>
+                </div>
+                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-rose-400/20 transition-colors">
                   <FaMapMarkerAlt className="text-rose-300" />
                 </div>
                 <div>
                   <p className="text-sm text-rose-100">Venue</p>
                   <p className="font-medium">SVS Balaji temple, Aurora</p>
                 </div>
+                
               </a>
             </div>
           </motion.div>
