@@ -2,18 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
-
 body {
-  @apply bg-gradient-to-b from-rose-950 via-fuchsia-950 to-purple-950 text-white;
-  font-family: 'Inter', system-ui, sans-serif;
+  @apply bg-[#2d020c] text-white overflow-x-hidden;
+  font-family: 'Cormorant Garamond', 'Inter', serif;
   scroll-behavior: smooth;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
+}
+
+.alex-brush {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
 }
 
 h1,
 h2,
 h3 {
-  font-family: 'Playfair Display', 'Inter', serif;
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
 }
 
 html {
@@ -21,17 +35,18 @@ html {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-rose-950;
+  background: #2d020c;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-rose-700 rounded-full;
+  background: #800e26;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-rose-500;
+  background: #b91c1c;
 }
