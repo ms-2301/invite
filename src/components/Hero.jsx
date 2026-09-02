@@ -105,7 +105,7 @@ export default function Hero() {
                     Kapardi
                   </h1>
                   <p className="parents-detail-text">
-                    S/O SRI VENKATA JAGADEESHWARA REDDY & SMT SUDHA
+                    S/O SRI ROOPIREDDY VENKATA JAGADEESHWARA REDDY & SMT SUDHA SHYAMAPANTH
                   </p>
                 </div>
               </motion.div>
@@ -121,7 +121,7 @@ export default function Hero() {
                 className="my-4 flex items-center justify-center"
               >
                 <p className="single-line-date">
-                  NOVEMBER 26, 2026 &nbsp;•&nbsp; 9:30 AM
+                  NOVEMBER 26, 2026 &nbsp;•&nbsp; Muthurtam 10:01 AM
                 </p>
               </motion.div>
 
