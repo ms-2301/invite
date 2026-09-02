@@ -42,51 +42,35 @@ export default function Hero() {
 
       {/* Arched Card */}
       <motion.div
-        className="relative z-10 max-w-4xl"
-        initial={{ y: 20 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 1.0 }}
+        className="arch-card-wrapper"
+        initial={{ opacity: 0, scale: 0.97, y: 15 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
       >
+        <div className="arch-card-outer">
+          <div className="arch-card-inner-border">
+            <div className="arch-card-content">
 
-       
+              {/* 1. Ganesha Image, top center */}
+              <motion.div
+                className="ganesha-wrapper"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.6 }}
+              >
+                <img src={ganesha} alt="Lord Ganesha" className="ganesha-img" />
+              </motion.div>
 
-        <motion.p
-          className="text-rose-200 text-lg md:text-xl mb-4 font-medium"
-        >
-          You are invited to celebrate
-        </motion.p>
-
-
-        <motion.h1
-          className="alex-brush text-5xl md:text-7xl font-semi-bold mb-6 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
-        >
-          Mithila Sudheera Singireddy
-        </motion.h1>
-        <motion.h1
-          className="alex-brush text-3xl md:text-7xl font-bold mb-6 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
-        >
-          &
-        </motion.h1>
-        <motion.h1
-          className="alex-brush text-5xl md:text-7xl font-semi-bold mb-6 leading-[1.12] pb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-rose-200 to-amber-100"
-        >
-          Kapardi Roopireddy
-        </motion.h1>
-
-         <motion.h2
-          className="text-xl md:text-3xl font-medium mb-6 text-rose-50"
-        >
-          "From a summer love story 9 years ago to forever this winter"
-        </motion.h2>
-
-       
-          
-
-
-
-        <motion.div
-          className="flex flex-wrap justify-center gap-4 mb-12"
-        >
+              {/* 2. Romantic Quote & Header */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.6 }}
+                className="space-y-1 mb-4"
+              >
+                <p className="invitation-quote max-w-sm mx-auto">
+                  "From a summer love story 9 years ago to forever this winter!"
+                </p>
 
                 <div className="w-20 h-px bg-amber-600/30 mx-auto my-3" />
 
