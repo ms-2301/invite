@@ -1,8 +1,43 @@
-.alex-brush {
- font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+/* ==========================================================
+   Fully Responsive & Auto-Adjusting Arched Invitation Card
+   Optimized for all phone screen sizes (320px to 480px+)
+   ========================================================== */
+
+.invitation-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(circle at center,#6d0b23 0%, #551d1d 60%, #35040f 100%);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(0.75rem, 3vh, 2rem) clamp(0.5rem, 3vw, 1.25rem) clamp(2rem, 5vh, 3.5rem) clamp(0.5rem, 3vw, 1.25rem);
 }
-.wedding-font {
-  font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+
+/* Fluid Responsive Arch Card Wrapper */
+.arch-card-wrapper {
+  position: relative;
+  z-index: 10;
+  width: clamp(290px, 94vw, 480px);
+  margin: 0 auto;
+}
+
+/* Outer Arch Foil Ring with Fluid Border Radius */
+.arch-card-outer {
+  position: relative;
+  background: linear-gradient(135deg, #f7d794 0%, #d4af37 35%, #8a6d1c 65%, #e6ca65 100%);
+  padding: clamp(2.5px, 0.8vw, 4px);
+  border-radius: clamp(180px, 50vw, 260px) clamp(180px, 50vw, 260px) 18px 18px;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7),
+              0 0 30px 4px rgba(226, 189, 118, 0.2);
+}
+
+.arch-card-inner-border {
+  position: relative;
+  background: linear-gradient(135deg, #f5ebd5 0%, #e6d5b8 100%);
+  padding: clamp(4px, 1.2vw, 6px);
+  border-radius: clamp(176px, 49vw, 256px) clamp(176px, 49vw, 256px) 14px 14px;
 }
 .ganpati {
   
@@ -10,15 +45,99 @@
   z-index: 2;
 }
 
-.ganpati img {
-  width: 180px;
-  height: auto;
-  mix-blend-mode: multiply;
+/* Lord Ganesha Styling */
+.ganesha-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: clamp(0.2rem, 1vh, 0.6rem);
+  margin-bottom: clamp(0.5rem, 1.5vh, 0.85rem);
 }
-/* ===========================
-   Snow
-=========================== */
 
+.ganesha-img {
+  width: clamp(65px, 18vw, 88px);
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(180, 130, 40, 0.3));
+  transition: transform 0.3s ease;
+}
+
+/* Calligraphy & Romantic Fluid Fonts */
+.font-calligraphy-romantic {
+  font-family: "Pinyon Script", "Great Vibes", "Alex Brush", cursive;
+}
+
+.invitation-quote {
+  font-family: "Pinyon Script", "Great Vibes", cursive;
+  color: #7a1f2b;
+  font-size: clamp(1.3rem, 5.5vw, 1.65rem);
+  line-height: 1.25;
+}
+
+.gold-section-header {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  color: #a67c33;
+  font-size: clamp(0.85rem, 3.2vw, 1.05rem);
+}
+
+.couple-name-text {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #7a1528;
+  font-size: clamp(1.75rem, 7.5vw, 2.5rem) !important;
+  line-height: 1.15;
+}
+
+.ampersand-text {
+  font-family: "Pinyon Script", "Great Vibes", cursive;
+  color: #c48c26;
+  font-size: clamp(2.2rem, 8vw, 2.9rem);
+  line-height: 0.9;
+  margin: clamp(0.05rem, 0.5vh, 0.2rem) 0;
+}
+
+.parents-detail-text {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.52rem, 2.2vw, 0.65rem);
+  letter-spacing: 0.1em;
+  color: #a67c33;
+  text-transform: uppercase;
+  font-weight: 600;
+  max-width: 95%;
+  margin: 0.25rem auto 0 auto;
+  line-height: 1.3;
+}
+
+/* Single Line Date section */
+.single-line-date {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  color: #8c1d35;
+  letter-spacing: 0.06em;
+  font-size: clamp(0.8rem, 3.5vw, 1.08rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Venue section */
+.venue-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #4a2e1b;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  font-size: clamp(0.82rem, 3.4vw, 1.02rem);
+}
+
+.lunch-follow-text {
+  font-family: "Pinyon Script", "Great Vibes", cursive;
+  color: #8c5a2b;
+  font-size: clamp(1.7rem, 6.8vw, 2.3rem);
+  line-height: 1.1;
+}
+
+/* Snowflakes */
 .snow-container {
   position: absolute;
   inset: 0;
@@ -30,82 +149,35 @@
 .snowflake {
   position: absolute;
   top: -10%;
-  color: rgba(255,255,255,0.9);
-  text-shadow:
-      0 0 8px rgba(255,255,255,.8),
-      0 0 18px rgba(173,216,230,.6);
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
   animation: snowfall linear infinite;
   user-select: none;
 }
 
 @keyframes snowfall {
-
   0% {
     transform: translateY(-10vh) translateX(0) rotate(0deg);
     opacity: 0;
   }
-
   10% {
-    opacity: 0.5;
+    opacity: 0.6;
   }
-
   50% {
-    transform: translateY(50vh) translateX(20px) rotate(180deg);
+    transform: translateY(50vh) translateX(15px) rotate(180deg);
   }
-
   100% {
-    transform: translateY(110vh) translateX(-20px) rotate(360deg);
+    transform: translateY(110vh) translateX(-15px) rotate(360deg);
     opacity: 0;
   }
 }
 
-/* ===========================
-   Winter Glow Background
-=========================== */
-
-.glow-bg {
-  z-index: 0;
-}
-
-.snow-container {
-  z-index: 1;
-}
-
-.relative.z-10 {
-  z-index: 10;
-}
-
-.glow-bg::before,
-.glow-bg::after {
-  content: "";
-  position: absolute;
-  width: 650px;
-  height: 650px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: .2;
-  animation: glowMove 10s ease-in-out infinite alternate;
-}
-
-.glow-bg::before {
-  top: -180px;
-  left: -180px;
-  background: rgba(255,255,255,.18);
-}
-
-.glow-bg::after {
-  bottom: -220px;
-  right: -220px;
-  background: rgba(173,216,230,.22);
-}
-
-@keyframes glowMove {
-
-  from {
-    transform: scale(1);
+/* Small phone screens (under 360px wide, e.g. iPhone SE) */
+@media (max-width: 360px) {
+  .arch-card-wrapper {
+    width: 96vw;
   }
-
-  to {
-    transform: scale(1.25);
+  .single-line-date {
+    font-size: 0.78rem;
   }
 }

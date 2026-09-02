@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import envelopeImage from "../asset/image.png";
+import envelopeImage from "../asset/stamp.png";
 
 /**
  * WeddingEnvelopeReveal
@@ -16,7 +16,7 @@ const WeddingEnvelopeReveal = ({ onUnlock }) => {
     setTimeout(() => {
       setStage("open");
       if (onUnlock) onUnlock();
-    }, 950);
+    }, 350);
   };
 
   const stars = useMemo(
@@ -447,7 +447,7 @@ const WeddingEnvelopeReveal = ({ onUnlock }) => {
           clip-path: polygon(0 0, 100% 0, 50% 78%);
           transform-origin: top center;
           transform-style: preserve-3d;
-          transition: transform 0.85s cubic-bezier(0.45, 0, 0.2, 1);
+          transition: transform 0.35s cubic-bezier(0.45, 0, 0.2, 1);
           z-index: 4;
           backface-visibility: hidden;
         }
