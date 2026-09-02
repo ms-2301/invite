@@ -6,10 +6,9 @@
 .invitation-container {
   min-height: 100vh;
   min-height: 100dvh;
-  background: radial-gradient(circle at center, #6b0c23 0%, #3e0412 60%, #24020a 100%);
+  background: radial-gradient(circle at center,#6d0b23 0%, #551d1d 60%, #35040f 100%);
   display: flex;
   justify-content: center;
-  align-items: flex-start;
   position: relative;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;

@@ -146,39 +146,12 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             <div>
-              <h3 className="text-2xl font-bold mb-6 text-white">Your Invitation</h3>
-              <p className="text-rose-50 mb-8 leading-relaxed">
-                Join us for an evening of love, laughter, and celebration. We would love to have you there as we
-                begin this new chapter together.
-              </p>
+              
+             
             </div>
 
             <div className="space-y-4">
-              <a
-                href="tel:+15714748371"
-                className="flex items-center gap-4 text-rose-50 hover:text-amber-200 transition-colors group"
-              >
-                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-rose-400/20 transition-colors">
-                  <FaPhone className="text-rose-300" />
-                </div>
-                <div>
-                  <p className="text-sm text-rose-100">Groom Phone</p>
-                  <p className="font-medium">+1 (571) 474-8371</p>
-                </div>
-              </a>
-
-              <a
-                href="tel:+16306972580"
-                className="flex items-center gap-4 text-rose-50 hover:text-amber-200 transition-colors group"
-              >
-                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-rose-400/20 transition-colors">
-                  <FaPhone className="text-rose-300" />
-                </div>
-                <div>
-                  <p className="text-sm text-rose-100">Bride Phone</p>
-                  <p className="font-medium">+1 (630) 697-2580</p>
-                </div>
-              </a>
+              
 
               <a
                 href={links[0].location}
