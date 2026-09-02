@@ -1,194 +1,867 @@
 /* ==========================================================
-   Fully Responsive & Auto-Adjusting Arched Invitation Card
-   Optimized for all phone screen sizes (320px to 480px+)
+   WEDDING INVITATION
+   FULLY RESPONSIVE VIEWPORT LAYOUT
+
+   Layout:
+
+   ┌───────────────────────────────┐
+   │          LOTUS                │
+   │                               │
+   │       ┌───────────────┐       │
+   │       │               │       │
+   │       │  INVITATION   │       │
+   │       │     CARD      │       │
+   │       │               │       │
+   │       └───────────────┘       │
+   │                               │
+   │   GROOM                 BRIDE │
+   └───────────────────────────────┘
+
+   ========================================================== */
+
+
+/* ==========================================================
+   MAIN VIEWPORT
    ========================================================== */
 
 .invitation-container {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: radial-gradient(circle at center,#6d0b23 0%, #551d1d 60%, #35040f 100%);
-  display: flex;
-  justify-content: center;
   position: relative;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: clamp(0.75rem, 3vh, 2rem) clamp(0.5rem, 3vw, 1.25rem) clamp(2rem, 5vh, 3.5rem) clamp(0.5rem, 3vw, 1.25rem);
+
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  min-height: 200vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #6d0b23 0%,
+      #551d1d 60%,
+      #35040f 100%
+    );
+
+  isolation: isolate;
 }
 
-/* Fluid Responsive Arch Card Wrapper */
+
+/* ==========================================================
+   BOTANICAL FRAME
+   This is a completely independent layer.
+   ========================================================== */
+
+.botanical-frame {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 5;
+
+  pointer-events: none;
+
+  overflow: hidden;
+
+  user-select: none;
+}
+
+
+/* ==========================================================
+   TOP LOTUS
+   ========================================================== */
+
+/* ==========================================================
+   RESPONSIVE TOP LOTUS
+   ========================================================== */
+
+.top-lotus {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: auto;
+
+  /* Responsive height */
+  height: clamp(
+    90px,
+    40vw,
+    370px
+  );
+
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+.top-lotus-img {
+  display: block;
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  /*
+   * Forces the complete lotus artwork to occupy
+   * the complete available top area.
+   */
+  object-fit: fill;
+
+  object-position: center top;
+
+  pointer-events: none;
+}
+/* ==========================================================
+   BOTTOM GROOM
+   ========================================================== */
+
+.gr-wrapper {
+  position: absolute;
+
+  left: clamp(8px, 4vw, 32px);
+  bottom: clamp(8px, 2vh, 24px);
+
+  width: clamp(58px, 17vw, 105px);
+
+  z-index: 10;
+
+  pointer-events: none;
+}
+
+.groom-img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 4px 8px rgba(0, 0, 0, 0.35)
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   BOTTOM BRIDE
+   ========================================================== */
+
+.bride-wrapper {
+  position: absolute;
+
+  right: clamp(8px, 4vw, 32px);
+  bottom: clamp(8px, 2vh, 24px);
+
+  width: clamp(58px, 17vw, 105px);
+
+  z-index: 10;
+
+  pointer-events: none;
+}
+
+.bride-img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0 4px 8px rgba(0, 0, 0, 0.35)
+    );
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   INVITATION CARD WRAPPER
+   ========================================================== */
+
 .arch-card-wrapper {
   position: relative;
-  z-index: 10;
-  width: clamp(290px, 94vw, 480px);
+
+  z-index: 20;
+
+  /*
+    Card width is primarily controlled by viewport width.
+    Height restrictions below prevent it from becoming
+    too large on short phones.
+  */
+  width: min(88vw, 440px);
+
   margin: 0 auto;
-}
 
-/* Outer Arch Foil Ring with Fluid Border Radius */
-.arch-card-outer {
-  position: relative;
-  background: linear-gradient(135deg, #f7d794 0%, #d4af37 35%, #8a6d1c 65%, #e6ca65 100%);
-  padding: clamp(2.5px, 0.8vw, 4px);
-  border-radius: clamp(180px, 50vw, 260px) clamp(180px, 50vw, 260px) 18px 18px;
-  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7),
-              0 0 30px 4px rgba(226, 189, 118, 0.2);
-}
+  box-sizing: border-box;
 
-.arch-card-inner-border {
-  position: relative;
-  background: linear-gradient(135deg, #e4d1a7 0%, #e6d5b8 100%);
-  padding: clamp(4px, 1.2vw, 6px);
-  border-radius: clamp(176px, 49vw, 256px) clamp(176px, 49vw, 256px) 14px 14px;
-}
-
-/* Cream Content Card Area with Fluid Padding */
-.arch-card-content {
-  background: #72674d;
-  background-image: 
-    radial-gradient(#d4af37 0.35px, transparent 0.35px),
-    radial-gradient(#d4af37 0.35px, #eee8da 0.35px);
-  background-size: 16px 16px;
-  background-position: 0 0, 8px 8px;
-  border-radius: clamp(170px, 48vw, 250px) clamp(170px, 48vw, 250px) 10px 10px;
-  padding: clamp(1.5rem, 4vh, 2.4rem) clamp(0.75rem, 3.5vw, 1.4rem) clamp(1.4rem, 3.5vh, 2rem) clamp(0.75rem, 3.5vw, 1.4rem);
-  border: 1.25px solid #d4af37;
-  box-shadow: inset 0 0 20px rgba(184, 134, 11, 0.08);
-  text-align: center;
-  color: #3b2314;
-}
-
-/* Lord Ganesha Styling */
-.ganesha-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: clamp(0.2rem, 1vh, 0.6rem);
-  margin-bottom: clamp(0.5rem, 1.5vh, 0.85rem);
+
+  transform-origin: center center;
+}
+
+
+/* ==========================================================
+   OUTER GOLD ARCH
+   ========================================================== */
+
+.arch-card-outer {
+  position: relative;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f7d794 0%,
+      #d4af37 35%,
+      #8a6d1c 65%,
+      #e6ca65 100%
+    );
+
+  padding: clamp(2px, 0.7vw, 4px);
+
+  border-radius:
+    clamp(145px, 31vw, 225px)
+    clamp(145px, 31vw, 225px)
+    18px
+    18px;
+
+  box-shadow:
+    0 20px 50px -10px rgba(0, 0, 0, 0.7),
+    0 0 30px 4px rgba(226, 189, 118, 0.2);
+}
+
+
+/* ==========================================================
+   INNER GOLD BORDER
+   ========================================================== */
+
+.arch-card-inner-border {
+  position: relative;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e4d1a7 0%,
+      #e6d5b8 100%
+    );
+
+  padding: clamp(3px, 0.9vw, 6px);
+
+  border-radius:
+    clamp(141px, 30vw, 221px)
+    clamp(141px, 30vw, 221px)
+    14px
+    14px;
+}
+
+
+/* ==========================================================
+   CREAM CARD CONTENT
+   ========================================================== */
+
+.arch-card-content {
+  position: relative;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  background-color: #eee8da;
+
+  background-image:
+    radial-gradient(
+      #d4af37 0.35px,
+      transparent 0.35px
+    ),
+    radial-gradient(
+      #d4af37 0.35px,
+      #eee8da 0.35px
+    );
+
+  background-size: 16px 16px;
+
+  background-position:
+    0 0,
+    8px 8px;
+
+  border-radius:
+    clamp(135px, 29vw, 215px)
+    clamp(135px, 29vw, 215px)
+    10px
+    10px;
+
+  /*
+    Vertical padding is deliberately smaller than
+    the original version so short phones can fit
+    the entire invitation.
+  */
+  padding:
+    clamp(0.9rem, 2.5vh, 1.8rem)
+    clamp(0.65rem, 3vw, 1.25rem)
+    clamp(0.9rem, 2.4vh, 1.6rem);
+
+  border: 1.25px solid #d4af37;
+
+  box-shadow:
+    inset 0 0 20px rgba(184, 134, 11, 0.08);
+
+  text-align: center;
+
+  color: #3b2314;
+}
+
+
+/* ==========================================================
+   GANESHA
+   ========================================================== */
+
+.ganesha-wrapper {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  margin-top: clamp(0rem, 0.5vh, 0.4rem);
+  margin-bottom: clamp(0.35rem, 1vh, 0.7rem);
 }
 
 .ganesha-img {
-  width: clamp(65px, 18vw, 88px);
+  display: block;
+
+  width: clamp(55px, 15vw, 82px);
+
   height: auto;
-  filter: drop-shadow(0 2px 8px rgba(180, 130, 40, 0.3));
+
+  filter:
+    drop-shadow(
+      0 2px 8px rgba(180, 130, 40, 0.3)
+    );
+
   transition: transform 0.3s ease;
 }
 
-/* Calligraphy & Romantic Fluid Fonts */
+
+/* ==========================================================
+   CALLIGRAPHY
+   ========================================================== */
+
 .font-calligraphy-romantic {
-  font-family: "Pinyon Script", "Great Vibes", "Alex Brush", cursive;
+  font-family:
+    "Pinyon Script",
+    "Great Vibes",
+    "Alex Brush",
+    cursive;
 }
 
+
+/* ==========================================================
+   ROMANTIC QUOTE
+   ========================================================== */
+
 .invitation-quote {
-  font-family: "Pinyon Script", "Great Vibes", cursive;
+  font-family:
+    "Pinyon Script",
+    "Great Vibes",
+    cursive;
+
   color: #7a1f2b;
-  font-size: clamp(1.3rem, 5.5vw, 1.65rem);
+
+  font-size:
+    clamp(
+      1.05rem,
+      4.5vw,
+      1.55rem
+    );
+
+  line-height: 1.15;
+
+  margin: 0 auto;
+}
+
+
+/* ==========================================================
+   GOLD SECTION HEADER
+   ========================================================== */
+
+.gold-section-header {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-style: italic;
+
+  letter-spacing: 0.08em;
+
+  color: #7d602e;
+
+  font-size:
+    clamp(
+      0.72rem,
+      2.8vw,
+      1rem
+    );
+
   line-height: 1.25;
 }
 
-.gold-section-header {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  letter-spacing: 0.12em;
-  color: #7d602e;
-  font-size: clamp(0.85rem, 3.2vw, 1.05rem);
-}
+
+/* ==========================================================
+   COUPLE NAMES
+   ========================================================== */
 
 .couple-name-text {
-  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-family:
+    "Cormorant Garamond",
+    "Playfair Display",
+    serif;
+
   font-style: italic;
-  letter-spacing: 0.04em;
+
+  letter-spacing: 0.035em;
+
   color: #7a1528;
-  font-size: clamp(1.75rem, 7.5vw, 2.5rem) !important;
-  line-height: 1.15;
+
+  font-size:
+    clamp(
+      1.55rem,
+      6vw,
+      2.25rem
+    ) !important;
+
+  line-height: 1.05;
+
+  margin: 0;
 }
+
+
+/* ==========================================================
+   AMPERSAND
+   ========================================================== */
 
 .ampersand-text {
-  font-family: "Pinyon Script", "Great Vibes", cursive;
+  font-family:
+    "Pinyon Script",
+    "Great Vibes",
+    cursive;
+
   color: #c48c26;
-  font-size: clamp(2.2rem, 8vw, 2.9rem);
-  line-height: 0.9;
-  margin: clamp(0.05rem, 0.5vh, 0.2rem) 0;
+
+  font-size:
+    clamp(
+      1.9rem,
+      7vw,
+      2.7rem
+    );
+
+  line-height: 0.85;
+
+  margin:
+    clamp(0rem, 0.3vh, 0.15rem)
+    0;
 }
+
+
+/* ==========================================================
+   PARENTS
+   ========================================================== */
 
 .parents-detail-text {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: clamp(0.52rem, 2.2vw, 0.65rem);
-  letter-spacing: 0.1em;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  font-size:
+    clamp(
+      0.45rem,
+      1.9vw,
+      0.62rem
+    );
+
+  letter-spacing:
+    clamp(
+      0.04em,
+      0.08em,
+      0.1em
+    );
+
   color: #a67c33;
+
   text-transform: uppercase;
+
   font-weight: 600;
-  max-width: 95%;
-  margin: 0.25rem auto 0 auto;
-  line-height: 1.3;
+
+  max-width: 96%;
+
+  margin:
+    0.2rem
+    auto
+    0;
+
+  line-height: 1.25;
 }
 
-/* Single Line Date section */
+
+/* ==========================================================
+   DATE
+   ========================================================== */
+
 .single-line-date {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
   font-weight: 700;
+
   color: #8c1d35;
-  letter-spacing: 0.06em;
-  font-size: clamp(0.8rem, 3.5vw, 1.08rem);
+
+  letter-spacing:
+    clamp(
+      0.015em,
+      0.04em,
+      0.06em
+    );
+
+  font-size:
+    clamp(
+      0.57rem,
+      2.65vw,
+      1.02rem
+    );
+
   text-transform: uppercase;
+
   white-space: nowrap;
-}
 
-/* Venue section */
-.venue-name {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  color: #4a2e1b;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  font-size: clamp(0.82rem, 3.4vw, 1.02rem);
-}
+  margin: 0;
 
-.lunch-follow-text {
-  font-family: "Pinyon Script", "Great Vibes", cursive;
-  color: #8c5a2b;
-  font-size: clamp(1.7rem, 6.8vw, 2.3rem);
   line-height: 1.1;
 }
 
-/* Snowflakes */
+
+/* ==========================================================
+   VENUE
+   ========================================================== */
+
+.venue-name {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  color: #4a2e1b;
+
+  font-weight: 600;
+
+  letter-spacing: 0.02em;
+
+  font-size:
+    clamp(
+      0.68rem,
+      2.9vw,
+      0.98rem
+    );
+
+  line-height: 1.15;
+}
+
+
+/* ==========================================================
+   LUNCH
+   ========================================================== */
+
+.lunch-follow-text {
+  font-family:
+    "Pinyon Script",
+    "Great Vibes",
+    cursive;
+
+  color: #8c5a2b;
+
+  font-size:
+    clamp(
+      1.45rem,
+      6vw,
+      2.2rem
+    );
+
+  line-height: 1;
+
+  margin: 0;
+}
+
+
+/* ==========================================================
+   SNOW
+   ========================================================== */
+
 .snow-container {
   position: absolute;
+
   inset: 0;
+
+  width: 100%;
+  height: 100%;
+
   overflow: hidden;
+
   pointer-events: none;
-  z-index: 1;
+
+  z-index: 2;
 }
 
 .snowflake {
   position: absolute;
+
   top: -10%;
-  color: rgba(255, 255, 255, 0.8);
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
-  animation: snowfall linear infinite;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.8
+    );
+
+  text-shadow:
+    0 0 8px
+    rgba(
+      255,
+      255,
+      255,
+      0.7
+    );
+
+  animation:
+    snowfall linear infinite;
+
   user-select: none;
 }
 
 @keyframes snowfall {
   0% {
-    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    transform:
+      translateY(-10vh)
+      translateX(0)
+      rotate(0deg);
+
     opacity: 0;
   }
+
   10% {
     opacity: 0.6;
   }
+
   50% {
-    transform: translateY(50vh) translateX(15px) rotate(180deg);
+    transform:
+      translateY(50vh)
+      translateX(15px)
+      rotate(180deg);
   }
+
   100% {
-    transform: translateY(110vh) translateX(-15px) rotate(360deg);
+    transform:
+      translateY(110vh)
+      translateX(-15px)
+      rotate(360deg);
+
     opacity: 0;
   }
 }
 
-/* Small phone screens (under 360px wide, e.g. iPhone SE) */
-@media (max-width: 360px) {
+
+/* ==========================================================
+   SHORT DEVICES
+   Example: iPhone SE / short Android phones
+   ========================================================== */
+
+@media (max-height: 760px) {
+
   .arch-card-wrapper {
-    width: 96vw;
+    width: min(86vw, 410px);
   }
+
+  .arch-card-content {
+    padding-top: 0.65rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .ganesha-img {
+    width: clamp(48px, 13vw, 68px);
+  }
+
+  .ganesha-wrapper {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .invitation-quote {
+    font-size: clamp(
+      0.95rem,
+      4.2vw,
+      1.35rem
+    );
+  }
+
+  .couple-name-text {
+    font-size:
+      clamp(
+        1.4rem,
+        5.5vw,
+        2rem
+      ) !important;
+  }
+
+  .ampersand-text {
+    font-size: 1.8rem;
+  }
+
+  .parents-detail-text {
+    font-size: 0.43rem;
+    line-height: 1.18;
+  }
+
   .single-line-date {
-    font-size: 0.78rem;
+    font-size: 0.55rem;
+  }
+
+  .venue-name {
+    font-size: 0.64rem;
+  }
+
+  .lunch-follow-text {
+    font-size: 1.35rem;
   }
 }
+
+
+/* ==========================================================
+   VERY SHORT DEVICES
+   ========================================================== */
+
+@media (max-height: 680px) {
+
+  .arch-card-wrapper {
+    width: min(83vw, 380px);
+  }
+
+  .arch-card-content {
+    padding:
+      0.5rem
+      0.6rem
+      0.55rem;
+  }
+
+  .ganesha-img {
+    width: 46px;
+  }
+
+  .invitation-quote {
+    font-size: 0.9rem;
+  }
+
+  .gold-section-header {
+    font-size: 0.67rem;
+  }
+
+  .couple-name-text {
+    font-size: 1.35rem !important;
+  }
+
+  .ampersand-text {
+    font-size: 1.6rem;
+  }
+
+  .parents-detail-text {
+    font-size: 0.4rem;
+  }
+
+  .single-line-date {
+    font-size: 0.5rem;
+  }
+
+  .venue-name {
+    font-size: 0.58rem;
+  }
+
+  .lunch-follow-text {
+    font-size: 1.2rem;
+  }
+
+  .gr-wrapper,
+  .bride-wrapper {
+    width: 58px;
+  }
+}
+
+
+/* ==========================================================
+   SMALL WIDTH PHONES
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+  .arch-card-wrapper {
+    width: 86vw;
+  }
+
+  .top-lotus {
+    width: 100vw;
+  }
+
+  .gr-wrapper,
+  .bride-wrapper {
+    width: 56px;
+  }
+
+  .gr-wrapper {
+    left: 6px;
+  }
+
+  .bride-wrapper {
+    right: 6px;
+  }
+
+  .single-line-date {
+    font-size: 0.49rem;
+    letter-spacing: 0.01em;
+  }
+
+  .parents-detail-text {
+    font-size: 0.39rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+
