@@ -34,6 +34,7 @@
   min-height: 200vh;
   min-height: 100svh;
 
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -357,7 +358,7 @@
 .ganesha-img {
   display: block;
 
-  width: clamp(55px, 15vw, 82px);
+  width: clamp(55px, 15vw, 95px);
 
   height: auto;
 
