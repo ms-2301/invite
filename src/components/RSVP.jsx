@@ -58,11 +58,13 @@ export default function Contact() {
         templateID === "YOUR_TEMPLATE_ID" ||
         publicKey === "YOUR_PUBLIC_KEY"
       ) {
-        const subject = encodeURIComponent("Wedding RSVP");
-        const body = encodeURIComponent(
-          `Name: ${formData.name}\nEmail: ${formData.email}\nAttending: ${formData.attendance}\nGuest Count: ${formData.guest_count}\n\nMessage:\n${formData.message}`
-        );
-        
+        setStatus({
+          type: "error",
+          message:
+            "Email service is not configured. Please contact us directly to RSVP.",
+        });
+        setIsSubmitting(false);
+        return;
       } else {
         // Keys here must match the {{ }} variables in the EmailJS template
         await emailjs.send(

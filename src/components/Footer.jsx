@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import {  FaEnvelope, FaHeart } from "react-icons/fa";
+import { FaHeart } from "react-icons/fa";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
