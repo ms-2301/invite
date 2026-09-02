@@ -235,16 +235,22 @@ export default function Contact() {
               <label htmlFor="guest_count" className="block text-sm font-medium text-rose-100 mb-2">
                 Guest Count
               </label>
-              <input
-                type="text"
+              <select
                 id="guest_count"
                 name="guest_count"
                 value={formData.guest_count}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-gray-800/50 border border-rose-300/20 rounded-lg focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-300/20 text-white placeholder-gray-500 transition-all"
-                placeholder="2 guests"
-              />
+                className="w-full px-4 py-3 bg-gray-800/50 border border-rose-300/20 rounded-lg focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-300/20 text-white transition-all"
+              >
+                <option value="" disabled>
+                  Select number of guests
+                </option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
             </div>
 
             <div>

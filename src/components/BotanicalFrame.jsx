@@ -2,18 +2,17 @@ import React from "react";
 import { motion } from "framer-motion";
 import groom from "../asset/groom_1.png";
 import bride from "../asset/bride_1.png";
-import lotus from "../asset/lotus.png";
+import lotus from "../asset/lotus_2.png";
+
 
 export default function BotanicalFrame() {
   return (
     <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
-      {/* Top Left Botanical & Floral Cluster */}
-      <motion.div
-        className="top-lotus absolute top-0 w-32 h-32 sm:w-48 sm:h-48 pointer-events-none"
+     <motion.div
+        className="top-lotus absolute top-0 "
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.6 }}
-  
       >
         <img src={lotus} alt="top lotus" className="w-full h-full object-cover" />
         {/* Add your botanical/floral image or SVG here */}

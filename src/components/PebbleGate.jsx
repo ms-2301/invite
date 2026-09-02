@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import envelopeImage from "../asset/image.png";
+import envelopeImage from "../asset/stamp.png";
 
 /**
  * WeddingEnvelopeReveal
