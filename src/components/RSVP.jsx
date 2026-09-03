@@ -167,7 +167,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-rose-100">Venue</p>
-                  <p className="font-medium">SVS Balaji temple, Aurora</p>
+                  <p className="font-medium">SVS Balaji temple, Aurora, IL</p>
                 </div>
               </a>
             </div>

@@ -253,12 +253,18 @@ export default function Hero() {
 
                 className="my-3 flex items-center justify-center"
               >
+                
+                <div>
 
-                <p className="single-line-date">
-                  NOVEMBER 26, 2026
-                  &nbsp;•&nbsp;
-                  MUTHURTAM 10:01 AM
-                </p>
+                  <h1 className="Muhurtam-text text-m sm:text-base font-bold tracking-wide italic">
+                    November 26, 2026
+                  </h1>
+
+                  <p className="single-line-date text-sm sm:text-base font-serif italic text-amber-900 tracking-wide my-2">
+                    Muhurtam 10:01 AM
+                  </p>
+
+                </div>
 
               </motion.div>
 

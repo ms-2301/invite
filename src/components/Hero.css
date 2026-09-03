@@ -356,7 +356,7 @@
 .ganesha-img {
   display: block;
 
-  width: clamp(55px, 15vw, 95px);
+  width: clamp(35px, 12vw, 65px);
 
   height: auto;
 
