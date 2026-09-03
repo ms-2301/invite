@@ -46,9 +46,7 @@
   background:
     radial-gradient(
       circle at center,
-      #6d0b23 0%,
-      #551d1d 60%,
-      #35040f 100%
+      #870021 -8%, #580707 80%, #430513 100%
     );
 
   isolation: isolate;

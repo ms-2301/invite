@@ -26,7 +26,7 @@ const WeddingEnvelopeReveal = ({ onUnlock }) => {
         top: (i * 9) % 80,
         size: 1 + (i % 3),
         opacity: 0.4 + ((i % 4) * 0.15),
-        delay: (i * 0.4) % 6,
+        delay: (i * 0.1) % 10,
       })),
     []
   );

@@ -102,7 +102,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 px-6 md:px-12 lg:px-20 relative overflow-hidden bg-gray-950/40">
+    <section id="contact" className="py-20 md:py-32 px-6 md:px-12 lg:px-20 relative overflow-hidden bg-rgb(69, 4, 19)">
       <div className="wer-winter-bg" aria-hidden="true" />
       {/* Snow */}
       <div className="snow-container" aria-hidden="true">

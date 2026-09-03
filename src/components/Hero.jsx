@@ -4,7 +4,7 @@ import { FaMapMarkerAlt } from "react-icons/fa";
 
 import "./Hero.css";
 
-import ganesha from "../asset/ganesha (1).png";
+import ganesha from "../asset/ganesh.png";
 
 import BotanicalFrame from "./BotanicalFrame";
 
