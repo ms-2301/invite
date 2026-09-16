@@ -37,10 +37,14 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      // Clear guest count whenever attendance is switched to "No"
+      ...(name === "attendance" && value === "No" ? { guest_count: "" } : {}),
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -48,21 +52,18 @@ export default function Contact() {
     setIsSubmitting(true);
     setStatus({ type: "", message: "" });
 
-    const serviceID = process.env.REACT_APP_EMAILJS_SERVICE_ID || "YOUR_SERVICE_ID";
-    const templateID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || "YOUR_TEMPLATE_ID";
-    const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || "YOUR_PUBLIC_KEY";
+    const serviceID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const templateID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
     try {
-      if (
-        serviceID === "YOUR_SERVICE_ID" ||
-        templateID === "YOUR_TEMPLATE_ID" ||
-        publicKey === "YOUR_PUBLIC_KEY"
-      ) {
+      if (!serviceID || !templateID || !publicKey) {
         setStatus({
           type: "error",
           message:
             "Email service is not configured. Please contact us directly to RSVP.",
         });
+
         setIsSubmitting(false);
         return;
       } else {
@@ -74,7 +75,8 @@ export default function Contact() {
             name: formData.name,
             email: formData.email,
             attendance: formData.attendance,
-            guest_count: formData.guest_count,
+            guest_count:
+              formData.attendance === "No" ? "0" : formData.guest_count,
             message: formData.message,
             time: new Date().toLocaleString("en-US", {
               dateStyle: "medium",
@@ -242,8 +244,9 @@ export default function Contact() {
                 name="guest_count"
                 value={formData.guest_count}
                 onChange={handleChange}
-                required
-                className="w-full px-4 py-3 bg-gray-800/50 border border-rose-300/20 rounded-lg focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-300/20 text-white transition-all"
+                required={formData.attendance !== "No"}
+                disabled={formData.attendance === "No"}
+                className="w-full px-4 py-3 bg-gray-800/50 border border-rose-300/20 rounded-lg focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-300/20 text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <option value="" disabled>
                   Select number of guests
